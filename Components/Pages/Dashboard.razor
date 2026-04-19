@@ -1,0 +1,458 @@
+﻿@page "/dashboard"
+@rendermode InteractiveServer
+@using ApexCharts
+@using Radzen
+@using Radzen.Blazor
+
+<PageTitle>Dashboard</PageTitle>
+
+<div class="dashboard-page">
+    <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        <p>Welcome back, Denis. Here's what's happening with your business today.</p>
+    </div>
+
+    <RadzenRow Gap="16px" class="metrics-row">
+        @foreach (var metric in Metrics)
+        {
+            <RadzenColumn Size="12" SizeMD="6" SizeLG="3">
+                <RadzenCard class="metric-card">
+                    <div class="metric-card__top">
+                        <div>
+                            <div class="metric-card__title">@metric.Title</div>
+                            <div class="metric-card__value">@metric.Value</div>
+                            <div class="metric-card__change @(metric.IsPositive ? "positive" : "negative")">
+                                @metric.ChangeText
+                            </div>
+                        </div>
+
+                        <div class="metric-card__icon">@metric.Icon</div>
+                    </div>
+
+                    <div class="metric-card__chart">
+                        <ApexChart TItem="SparkPoint"
+                                   Height="80"
+                                   Options="@metric.ChartOptions">
+
+                            <ApexPointSeries  TItem="SparkPoint"
+                                            Items="@metric.Points"
+                                            XValue="@(x => x.Label)"
+                                            YValue="@(x => x.Value)" />
+                        </ApexChart>
+                    </div>
+                </RadzenCard>
+            </RadzenColumn>
+        }
+    </RadzenRow>
+
+    <RadzenRow Gap="16px" class="content-row">
+        <RadzenColumn Size="12" SizeLG="8">
+            <RadzenCard class="overview-card">
+                <div class="card-header">
+                    <div>
+                        <h3>Overview</h3>
+                        <p>Monthly performance for the current year</p>
+                    </div>
+
+                    <div class="overview-tabs">
+                        <RadzenButton Text="Revenue" ButtonStyle="ButtonStyle.Primary" Size="ButtonSize.Small" />
+                        <RadzenButton Text="Orders" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small" />
+                        <RadzenButton Text="Profit" ButtonStyle="ButtonStyle.Light" Size="ButtonSize.Small" />
+                    </div>
+                </div>
+
+                <ApexChart TItem="OverviewPoint"
+                           Height="360"
+                           Options="@OverviewChartOptions">
+                    <ApexPointSeries  TItem="OverviewPoint"
+                                    Items="@OverviewData"
+                                    Name="Revenue"
+                                    SeriesType="SeriesType.Line"
+                                    XValue="@(x => x.Month)"
+                                    YValue="@(x => x.Amount)" />
+                </ApexChart>
+            </RadzenCard>
+        </RadzenColumn>
+
+        <RadzenColumn Size="12" SizeLG="4">
+            <div class="right-column">
+                <RadzenCard class="status-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Orders by Status</h3>
+                            <p>Distribution of order statuses</p>
+                        </div>
+                    </div>
+
+                    <div class="status-card__content">
+                        <div class="status-chart">
+                            <ApexChart TItem="StatusPoint"
+                                       Height="260"
+                                       Options="@StatusChartOptions">
+
+                                <ApexPointSeries TItem="StatusPoint"
+                                                 Items="@StatusData"
+                                                 Name="Orders"
+                                                 SeriesType="SeriesType.Donut"
+                                                 XValue="@(x => x.Label)"
+                                                 YValue="@(x => x.Value)" />
+                            </ApexChart>
+                        </div>
+
+                        <div class="status-legend">
+                            @foreach (var item in StatusData)
+                            {
+                                <div class="legend-item">
+                                    <div class="legend-item__left">
+                                        <span class="legend-dot" style="background:@item.Color"></span>
+                                        <span>@item.Label</span>
+                                    </div>
+                                    <span>@item.Percent%</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </RadzenCard>
+
+                <RadzenCard class="goals-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Monthly Goals</h3>
+                            <p>Track progress toward targets</p>
+                        </div>
+                    </div>
+
+                    @foreach (var goal in Goals)
+                    {
+                        <div class="goal-item">
+                            <div class="goal-item__header">
+                                <span>@goal.Title</span>
+                                <span>@goal.Progress%</span>
+                            </div>
+
+                            <RadzenProgressBar Value="@goal.Progress"
+                                               ShowValue="false"
+                                               class="@($"goal-progress {goal.CssClass}")" />
+
+                            <div class="goal-item__footer">
+                                <span>@goal.CurrentText</span>
+                                <span>Target: @goal.TargetText</span>
+                            </div>
+                        </div>
+                    }
+                </RadzenCard>
+            </div>
+        </RadzenColumn>
+    </RadzenRow>
+</div>
+
+@code {
+    private List<MetricCardModel> Metrics = new();
+    private List<OverviewPoint> OverviewData = new();
+    private List<StatusPoint> StatusData = new();
+    private List<GoalItemModel> Goals = new();
+
+    private ApexChartOptions<SparkPoint> RevenueSparkOptions = new();
+    private ApexChartOptions<SparkPoint> UsersSparkOptions = new();
+    private ApexChartOptions<SparkPoint> OrdersSparkOptions = new();
+    private ApexChartOptions<SparkPoint> CustomersSparkOptions = new();
+
+    private ApexChartOptions<OverviewPoint> OverviewChartOptions = new();
+    private ApexChartOptions<StatusPoint> StatusChartOptions = new()
+    {
+        Chart = new ApexCharts.Chart
+        {
+            Toolbar = new ApexCharts.Toolbar
+            {
+                Show = false
+            }
+        },
+        Labels = new List<string> { "Cancelled", "Completed", "Pending", "Processing" },
+        Legend = new ApexCharts.Legend
+        {
+            Show = false
+        },
+        DataLabels = new ApexCharts.DataLabels
+        {
+            Enabled = false
+        },
+        Colors = new List<string>
+        {
+            "#EAB308",
+            "#F97316",
+            "#1E3A8A",
+            "#14B8A6"
+        },
+        Stroke = new ApexCharts.Stroke
+        {
+            Show = false
+        },
+        PlotOptions = new ApexCharts.PlotOptions
+        {
+            Pie = new ApexCharts.PlotOptionsPie
+            {
+                Donut = new ApexCharts.PlotOptionsDonut
+                {
+                    Size = "68%",
+                    Labels = new ApexCharts.DonutLabels
+                    {
+                        Show = true,
+                        Total = new ApexCharts.DonutLabelTotal
+                        {
+                            Show = true,
+                            Label = "Orders",
+                            Formatter = @"function (w) { return w.globals.seriesTotals.reduce((a, b) => a + b, 0) }"
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    protected override void OnInitialized()
+    {
+        BuildMockData();
+        BuildChartOptions();
+    }
+
+    private void BuildMockData()
+    {
+        Metrics =
+        [
+            new MetricCardModel
+            {
+                Title = "Total Revenue",
+                Value = "$4,787.06",
+                ChangeText = "+12.5% vs last month",
+                IsPositive = true,
+                Icon = "$",
+                Points =
+                [
+                    new("1", 18), new("2", 25), new("3", 21), new("4", 29),
+                    new("5", 27), new("6", 31), new("7", 28), new("8", 35)
+                ]
+            },
+            new MetricCardModel
+            {
+                Title = "Active Users",
+                Value = "21",
+                ChangeText = "+8.2% vs last month",
+                IsPositive = true,
+                Icon = "👥",
+                Points =
+                [
+                    new("1", 8), new("2", 12), new("3", 11), new("4", 15),
+                    new("5", 14), new("6", 18), new("7", 17), new("8", 21)
+                ]
+            },
+            new MetricCardModel
+            {
+                Title = "Total Orders",
+                Value = "20",
+                ChangeText = "-3.7% vs last month",
+                IsPositive = false,
+                Icon = "🛒",
+                Points =
+                [
+                    new("1", 16), new("2", 18), new("3", 17), new("4", 15),
+                    new("5", 14), new("6", 16), new("7", 15), new("8", 20)
+                ]
+            },
+            new MetricCardModel
+            {
+                Title = "Customers",
+                Value = "36",
+                ChangeText = "+24.0% vs last month",
+                IsPositive = true,
+                Icon = "◎",
+                Points =
+                [
+                    new("1", 10), new("2", 12), new("3", 14), new("4", 16),
+                    new("5", 20), new("6", 25), new("7", 29), new("8", 36)
+                ]
+            }
+        ];
+
+        OverviewData =
+        [
+            new("2025-01", 12000),
+            new("2025-02", 26000),
+            new("2025-03", 39000),
+            new("2025-04", 51000),
+            new("2025-05", 60000),
+            new("2025-06", 58000),
+            new("2025-07", 54000),
+            new("2025-08", 47000),
+            new("2025-09", 41000)
+        ];
+
+        StatusData =
+        [
+            new("Cancelled", 15, "#EAB308"),
+            new("Completed", 55, "#F97316"),
+            new("Pending", 20, "#1E3A8A"),
+            new("Processing", 10, "#14B8A6")
+        ];
+
+        Goals =
+        [
+            new GoalItemModel
+            {
+                Title = "Monthly Revenue",
+                Progress = 88,
+                CurrentText = "44,295",
+                TargetText = "50,000",
+                CssClass = "goal-progress--orange"
+            },
+            new GoalItemModel
+            {
+                Title = "New Customers",
+                Progress = 84,
+                CurrentText = "847",
+                TargetText = "1,000",
+                CssClass = "goal-progress--blue"
+            },
+            new GoalItemModel
+            {
+                Title = "Conversion Rate",
+                Progress = 72,
+                CurrentText = "7.2%",
+                TargetText = "10%",
+                CssClass = "goal-progress--teal"
+            }
+        ];
+    }
+
+    private void BuildChartOptions()
+    {
+        RevenueSparkOptions = CreateSparkOptions("#F97316");
+        UsersSparkOptions = CreateSparkOptions("#14B8A6");
+        OrdersSparkOptions = CreateSparkOptions("#64748B");
+        CustomersSparkOptions = CreateSparkOptions("#EAB308");
+
+        Metrics[0].ChartOptions = RevenueSparkOptions;
+        Metrics[1].ChartOptions = UsersSparkOptions;
+        Metrics[2].ChartOptions = OrdersSparkOptions;
+        Metrics[3].ChartOptions = CustomersSparkOptions;
+
+        OverviewChartOptions = new ApexChartOptions<OverviewPoint>
+        {
+            Chart = new Chart
+            {
+                Toolbar = new Toolbar { Show = false },
+                Zoom = new Zoom { Enabled = false }
+            },
+            Stroke = new Stroke
+            {
+                Curve = Curve.Smooth,
+                Width = 3
+            },
+            DataLabels = new DataLabels
+            {
+                Enabled = false
+            },
+            Grid = new Grid
+            {
+                BorderColor = "#EEF2F7"
+            },
+            Xaxis = new XAxis
+            {
+                Labels = new XAxisLabels
+                {
+                    Rotate = 0
+                }
+            },
+            Yaxis = new List<YAxis>
+            {
+                new()
+                {
+                    Min = 0,
+                    Max = 70000,
+                    TickAmount = 4,
+                    Labels = new YAxisLabels
+                    {
+                        Formatter = @"function (value) { return '$' + (value / 1000).toFixed(0) + 'k'; }"
+                    }
+                }
+            },
+            Tooltip = new ApexCharts.Tooltip
+            {
+                Y = new TooltipY
+                {
+                    Formatter = @"function(value) { return '$' + value.toLocaleString(); }"
+                }
+            }
+        };
+    }
+
+    private static ApexChartOptions<SparkPoint> CreateSparkOptions(string color)
+    {
+        return new ApexChartOptions<SparkPoint>
+        {
+            Chart = new Chart
+            {
+                Sparkline = new ChartSparkline
+                {
+                    Enabled = true
+                },
+                Toolbar = new Toolbar
+                {
+                    Show = false
+                }
+            },
+            Stroke = new Stroke
+            {
+                Curve = Curve.Smooth,
+                Width = 2
+            },
+            Colors = new List<string> { color },
+            Tooltip = new ApexCharts.Tooltip
+            {
+                Enabled = false
+            },
+            DataLabels = new DataLabels
+            {
+                Enabled = false
+            }
+        };
+    }
+
+    public class MetricCardModel
+    {
+        public string Title { get; set; } = string.Empty;
+        public string Value { get; set; } = string.Empty;
+        public string ChangeText { get; set; } = string.Empty;
+        public bool IsPositive { get; set; }
+        public string Icon { get; set; } = string.Empty;
+        public List<SparkPoint> Points { get; set; } = new();
+        public ApexChartOptions<SparkPoint> ChartOptions { get; set; } = new();
+    }
+
+    public record SparkPoint(string Label, decimal Value);
+
+    public record OverviewPoint(string Month, decimal Amount);
+
+    public class StatusPoint
+    {
+        public StatusPoint(string label, decimal value, string color)
+        {
+            Label = label;
+            Value = value;
+            Color = color;
+        }
+
+        public string Label { get; set; } = string.Empty;
+        public decimal Value { get; set; }
+        public string Color { get; set; } = string.Empty;
+        public decimal Percent => Value;
+    }
+
+    public class GoalItemModel
+    {
+        public string Title { get; set; } = string.Empty;
+        public int Progress { get; set; }
+        public string CurrentText { get; set; } = string.Empty;
+        public string TargetText { get; set; } = string.Empty;
+        public string CssClass { get; set; } = string.Empty;
+    }
+}

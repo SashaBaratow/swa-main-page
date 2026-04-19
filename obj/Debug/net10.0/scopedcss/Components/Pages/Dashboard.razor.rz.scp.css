@@ -1,0 +1,238 @@
+.dashboard-page[b-hnm75dlej2] {
+    padding: 24px;
+    background: #f8fafc;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.dashboard-header[b-hnm75dlej2] {
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1[b-hnm75dlej2] {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.dashboard-header p[b-hnm75dlej2] {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.metrics-row[b-hnm75dlej2],
+.content-row[b-hnm75dlej2] {
+    margin-top: 0;
+}
+
+.metric-card[b-hnm75dlej2],
+.overview-card[b-hnm75dlej2],
+.status-card[b-hnm75dlej2],
+.goals-card[b-hnm75dlej2] {
+    border-radius: 18px;
+    border: 1px solid #eef2f7;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    background: #fff;
+}
+
+.metric-card[b-hnm75dlej2] {
+    padding: 18px;
+    height: 100%;
+}
+
+.metric-card__top[b-hnm75dlej2] {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.metric-card__title[b-hnm75dlej2] {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.metric-card__value[b-hnm75dlej2] {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.metric-card__change[b-hnm75dlej2] {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.metric-card__change.positive[b-hnm75dlej2] {
+    color: #16a34a;
+}
+
+.metric-card__change.negative[b-hnm75dlej2] {
+    color: #dc2626;
+}
+
+.metric-card__icon[b-hnm75dlej2] {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    font-size: 18px;
+    color: #64748b;
+}
+
+.metric-card__chart[b-hnm75dlej2] {
+    margin-top: 10px;
+}
+
+.right-column[b-hnm75dlej2] {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-header[b-hnm75dlej2] {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.card-header h3[b-hnm75dlej2] {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.card-header p[b-hnm75dlej2] {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.overview-card[b-hnm75dlej2] {
+    padding: 20px;
+}
+
+.overview-tabs[b-hnm75dlej2] {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.status-card[b-hnm75dlej2] {
+    padding: 20px;
+}
+
+.status-card__content[b-hnm75dlej2] {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-chart[b-hnm75dlej2] {
+    flex: 1 1 55%;
+    min-width: 0;
+}
+
+.status-legend[b-hnm75dlej2] {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.legend-item[b-hnm75dlej2] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    color: #374151;
+}
+
+.legend-item__left[b-hnm75dlej2] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-dot[b-hnm75dlej2] {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    display: inline-block;
+}
+
+.goals-card[b-hnm75dlej2] {
+    padding: 20px;
+}
+
+.goal-item + .goal-item[b-hnm75dlej2] {
+    margin-top: 18px;
+}
+
+.goal-item__header[b-hnm75dlej2],
+.goal-item__footer[b-hnm75dlej2] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.goal-item__header[b-hnm75dlej2] {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.goal-item__footer[b-hnm75dlej2] {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.goal-progress[b-hnm75dlej2] {
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #eef2f7;
+}
+
+
+@media (max-width: 991px) {
+    .status-card__content[b-hnm75dlej2] {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .status-chart[b-hnm75dlej2],
+    .status-legend[b-hnm75dlej2] {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-page[b-hnm75dlej2] {
+        padding: 16px;
+    }
+
+    .metric-card__value[b-hnm75dlej2] {
+        font-size: 26px;
+    }
+
+    .card-header[b-hnm75dlej2] {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

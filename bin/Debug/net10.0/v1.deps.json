@@ -1,0 +1,57 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "v1/1.0.0": {
+        "dependencies": {
+          "Blazor-ApexCharts": "6.1.0",
+          "Radzen.Blazor": "10.2.3"
+        },
+        "runtime": {
+          "v1.dll": {}
+        }
+      },
+      "Blazor-ApexCharts/6.1.0": {
+        "runtime": {
+          "lib/net10.0/Blazor-ApexCharts.dll": {
+            "assemblyVersion": "6.1.0.0",
+            "fileVersion": "6.1.0.0"
+          }
+        }
+      },
+      "Radzen.Blazor/10.2.3": {
+        "runtime": {
+          "lib/net10.0/Radzen.Blazor.dll": {
+            "assemblyVersion": "10.2.3.0",
+            "fileVersion": "10.2.3.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "v1/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Blazor-ApexCharts/6.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-H2mkr7HEVk+BoQKcyoQtqq3ifoo/VxS7I8B35wO9tpiarGMdnAsL9pwcQBU4E/YnADNF+zOKTIaRxhd93Qr9HA==",
+      "path": "blazor-apexcharts/6.1.0",
+      "hashPath": "blazor-apexcharts.6.1.0.nupkg.sha512"
+    },
+    "Radzen.Blazor/10.2.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-L5Lo1GCCrJ6IPiRbXsJ4/cNRJXuwbSCLfLjcio/RMTH4HA2VNZx4fFw/IiIdCB0yjxy6NTdTGonNzUXdhiqGYg==",
+      "path": "radzen.blazor/10.2.3",
+      "hashPath": "radzen.blazor.10.2.3.nupkg.sha512"
+    }
+  }
+}
